@@ -1,0 +1,1655 @@
+/* ==========================================================
+   島嶼曙光文教基金會 — 視覺系統
+   概念：曙光 × 織紋。夜靛的天色、logo 的曙橙與島藍，
+   加上苧麻布底色與薯榔紅，取自台灣原住民織布的天然染色。
+   ========================================================== */
+
+:root {
+  /* 色彩 */
+  --night: #131a36;        /* 曙前夜靛 */
+  --night-2: #1d2549;
+  --island: #103384;       /* 島藍（logo） */
+  --sun: #d9780f;          /* 曙橙（logo） */
+  --sun-light: #e9a04a;
+  --sun-text: #9a5108;     /* 曙橙用於淺底文字 */
+  --linen: #eee7da;        /* 苧麻 */
+  --linen-2: #e3d9c8;
+  --red: #7a2a1e;          /* 薯榔紅 */
+  --gold: #e9b66e;
+  --ink: #26201b;
+  --muted: #5e544a;
+  --rule: rgba(38, 32, 27, 0.16);
+
+  /* 字體 */
+  --serif: "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
+  --sans: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+
+  /* 尺度 */
+  --wrap: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --sec-pad: clamp(4rem, 2.6rem + 5vw, 7.5rem);
+  --weave-h: 42px;
+  --cg: clamp(1rem, 2.5vw, 2.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.95;
+  color: var(--ink);
+  background-color: var(--linen);
+  /* 細微的苧麻纖維質地 */
+  background-image:
+    repeating-linear-gradient(0deg, rgba(38, 32, 27, 0.022) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(38, 32, 27, 0.018) 0 1px, transparent 1px 4px);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+p {
+  margin: 0 0 1.1em;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--sun);
+  color: var(--night);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 織紋帶 ---------- */
+
+.weave {
+  height: var(--weave-h);
+  background: var(--night) url("assets/weave-dark.svg") repeat-x left center / auto var(--weave-h);
+}
+
+.weave.on-light {
+  background-image: url("assets/weave-light.svg");
+}
+
+/* 階梯菱形，取自織布的經緯格 */
+.diamond {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 70% 20%, 70% 30%, 100% 50%, 70% 70%, 70% 80%, 50% 100%, 30% 80%, 30% 70%, 0 50%, 30% 30%, 30% 20%);
+  flex: none;
+}
+
+/* ---------- 頁首 ---------- */
+
+.site-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 50;
+  background: var(--night);
+  color: var(--linen);
+  border-bottom: 1px solid rgba(238, 231, 218, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--linen);
+}
+
+.brand img {
+  width: 58px;
+  height: auto;
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.brand-name .zh {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.12em;
+}
+
+.brand-name .en {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(238, 231, 218, 0.62);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 26px);
+}
+
+.site-nav a {
+  position: relative;
+  padding: 8px 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: rgba(238, 231, 218, 0.82);
+  transition: color 0.2s;
+}
+
+.site-nav a:hover {
+  color: var(--sun-light);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--sun-light);
+}
+
+.site-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%);
+  background: var(--sun);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(238, 231, 218, 0.25);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--linen);
+  cursor: pointer;
+}
+
+.menu-toggle i,
+.menu-toggle i::before,
+.menu-toggle i::after {
+  display: block;
+  width: 20px;
+  height: 2px;
+  margin: 0 auto;
+  background: currentColor;
+  transition: transform 0.25s;
+}
+
+.menu-toggle i {
+  position: relative;
+}
+
+.menu-toggle i::before,
+.menu-toggle i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.menu-toggle i::before {
+  top: -6px;
+}
+
+.menu-toggle i::after {
+  top: 6px;
+}
+
+.menu-toggle[aria-expanded="true"] i {
+  background: transparent;
+}
+
+.menu-toggle[aria-expanded="true"] i::before {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] i::after {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* ---------- 按鈕與連結 ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0.7em 1.7em;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-sun {
+  background: var(--sun);
+  color: var(--night);
+}
+
+.btn-sun:hover {
+  background: var(--sun-light);
+}
+
+.btn-line {
+  border: 1px solid rgba(238, 231, 218, 0.45);
+  color: var(--linen);
+}
+
+.btn-line:hover {
+  border-color: var(--linen);
+  background: rgba(238, 231, 218, 0.08);
+}
+
+.btn-ink {
+  background: var(--night);
+  color: var(--linen);
+}
+
+.btn-ink:hover {
+  background: var(--island);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0.4em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--island);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+
+.more:hover {
+  color: var(--sun-text);
+}
+
+/* ---------- 首頁主視覺：曙光 ---------- */
+
+.hero {
+  position: relative;
+  color: var(--linen);
+  background: var(--night);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-sky,
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-sky {
+  background: linear-gradient(180deg, #0d1229 0%, #131a36 38%, #2a2446 64%, #5a2f3a 80%, #9a4a22 91%, #c86a1c 100%);
+}
+
+/* 地平線的光暈 */
+.hero-glow {
+  background: radial-gradient(ellipse 70% 42% at 72% 100%, rgba(242, 178, 92, 0.75), rgba(217, 120, 15, 0.25) 45%, transparent 75%);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: min(84vh, 760px);
+  padding-top: clamp(3.5rem, 2rem + 6vw, 7rem);
+}
+
+.hero-copy {
+  align-self: center;
+  padding-bottom: clamp(2rem, 1rem + 4vw, 5rem);
+}
+
+.hero-motto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.6rem;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.16em;
+  color: var(--sun-light);
+}
+
+.hero-motto .diamond {
+  color: var(--sun);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 1.2rem + 4.6vw, 4.9rem);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.6rem;
+}
+
+.hero-lead {
+  max-width: 30em;
+  font-size: 1.08rem;
+  color: rgba(238, 231, 218, 0.85);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 2.2rem;
+}
+
+.hero-mark {
+  justify-self: center;
+  width: min(100%, 520px);
+  margin-bottom: -2px;
+}
+
+.hero-mark img {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mark img {
+    animation: rise 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  }
+
+  .hero-glow {
+    animation: warm 2.6s ease-out both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes warm {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- 三句信念 ---------- */
+
+.creed {
+  padding: clamp(2.5rem, 2rem + 2vw, 3.75rem) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.creed-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 auto;
+}
+
+.creed-item {
+  padding: 0.25rem clamp(1rem, 2.5vw, 2.5rem);
+  border-left: 1px solid var(--rule);
+}
+
+.creed-item:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.creed dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.6rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--sun-text);
+}
+
+.creed dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 區塊：直排標籤 ---------- */
+
+.sec {
+  padding: var(--sec-pad) 0;
+}
+
+.sec-alt {
+  background-color: var(--linen-2);
+}
+
+.sec-grid {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+}
+
+.sec-label {
+  writing-mode: vertical-rl;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  color: var(--sun-text);
+}
+
+.sec-label::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  flex: none;
+}
+
+.sec-label::after {
+  content: "";
+  flex: 1;
+  width: 1px;
+  min-height: 40px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.sec h2 {
+  font-size: clamp(1.7rem, 1.1rem + 1.9vw, 2.6rem);
+  line-height: 1.45;
+  margin-bottom: 1.6rem;
+}
+
+.sec h2.sec-label {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  letter-spacing: 0.4em;
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+.creed dd,
+.bridge p,
+.cycle p,
+.roster p {
+  text-wrap: pretty;
+}
+
+/* 標題優先在逗號處斷行 */
+.cl {
+  display: inline-block;
+}
+
+.prose {
+  max-width: 34em;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  align-items: start;
+}
+
+.split h2 {
+  margin-bottom: 0;
+}
+
+/* ---------- 曙光影像帶 ---------- */
+
+.dawn-band {
+  position: relative;
+  margin: 0;
+  min-height: clamp(380px, 46vw, 620px);
+  background: var(--night) url("assets/img/dawn-run.jpg") center 35% / cover no-repeat;
+  color: var(--linen);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.dawn-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 30%, rgba(19, 26, 54, 0.55) 62%, rgba(19, 26, 54, 0.78));
+}
+
+.dawn-band figcaption {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.vow {
+  writing-mode: vertical-rl;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem);
+}
+
+.vow blockquote {
+  margin: 0;
+}
+
+.vow blockquote p {
+  margin: 0;
+  font-weight: 600;
+  line-height: 2.1;
+  letter-spacing: 0.2em;
+}
+
+.vow-by {
+  margin: 0 1.2em 0 0;
+  padding-top: 0.2em;
+  font-size: 0.55em;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+}
+
+/* ---------- 虹橋：概念與定位 ---------- */
+
+.bridge {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 3rem);
+  margin-top: 2.5rem;
+  padding-top: 150px;
+  text-align: center;
+}
+
+.bridge-arc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  overflow: visible;
+}
+
+.bridge h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.bridge p {
+  max-width: 17em;
+  margin: 0 auto;
+  color: var(--muted);
+}
+
+.bridge-mid {
+  position: relative;
+  top: -98px;
+}
+
+.bridge-end::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin: -6px auto 1rem;
+  background: var(--sun);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.bridge-mid h3 {
+  color: var(--island);
+}
+
+.bridge-mid p {
+  color: var(--ink);
+}
+
+/* ---------- 善意迴圈：具體作法 ---------- */
+
+.sec-red {
+  position: relative;
+  background: var(--red);
+  color: var(--linen);
+  padding-top: calc(var(--sec-pad) + var(--weave-h));
+}
+
+.sec-red > .weave {
+  background-color: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.sec-red .sec-label {
+  color: var(--gold);
+}
+
+.cycle-tag {
+  margin: -0.6rem 0 2.6rem;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.cycle {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--cg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cycle::before {
+  content: "";
+  position: absolute;
+  top: 1.6rem;
+  left: 1.6rem;
+  right: 0;
+  height: 1px;
+  background: rgba(233, 182, 110, 0.5);
+}
+
+.cycle li {
+  position: relative;
+}
+
+.cycle .n {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  margin-bottom: 1.2rem;
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--red);
+  background: var(--gold);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.cycle h3 {
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.2rem;
+}
+
+.cycle .en {
+  display: block;
+  margin-bottom: 0.7rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.cycle p {
+  color: rgba(238, 231, 218, 0.88);
+  margin: 0;
+}
+
+.cycle-return {
+  position: relative;
+  width: calc(75% + 0.75 * var(--cg));
+  height: 30px;
+  margin: 2.6rem 0 0 1.6rem;
+  border: 1px solid rgba(233, 182, 110, 0.6);
+  border-top: 0;
+  border-radius: 0 0 16px 16px;
+}
+
+.cycle-return::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: -10px;
+  width: 11px;
+  height: 11px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.cycle-return span {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  padding: 0 1em;
+  background: var(--red);
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+  color: var(--gold);
+}
+
+/* ---------- 領導者寄語 ---------- */
+
+.voices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.voice {
+  margin: 0;
+}
+
+.voice blockquote {
+  margin: 0 0 1.4rem;
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 1rem + 1.2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+  text-indent: -0.5em;
+}
+
+.voice::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin-bottom: 1.4rem;
+  background: var(--sun);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.voice figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.voice .role {
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+.voice .name {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.voice .more {
+  margin-left: auto;
+  font-size: 0.92rem;
+}
+
+/* ---------- 團隊 ---------- */
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 2rem clamp(1rem, 2vw, 2rem);
+  margin: 0 0 2.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.roster li {
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--ink);
+}
+
+.roster .role {
+  margin: 0 0 0.3rem;
+  font-size: 0.88rem;
+  letter-spacing: 0.18em;
+  color: var(--sun-text);
+}
+
+.roster h3 {
+  font-size: 1.45rem;
+  letter-spacing: 0.18em;
+  margin-bottom: 0.5rem;
+}
+
+.roster p:last-child {
+  margin: 0;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+/* ---------- 夥伴網絡 ---------- */
+
+.network {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 2.6rem;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+
+.network li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 1.3rem 1.5rem 1.3rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.network .diamond {
+  color: var(--sun);
+  transform: translateY(-2px);
+}
+
+/* ---------- 頁尾 ---------- */
+
+.site-footer {
+  background: var(--night);
+  color: rgba(238, 231, 218, 0.78);
+  font-size: 0.95rem;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  padding-top: 3.5rem;
+  padding-bottom: 3rem;
+}
+
+.footer-brand .brand {
+  margin-bottom: 1rem;
+}
+
+.footer-brand p {
+  max-width: 22em;
+  margin: 0;
+  font-family: var(--serif);
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.footer-nav h2,
+.footer-contact h2 {
+  margin-bottom: 0.9rem;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(238, 231, 218, 0.5);
+}
+
+.footer-nav ul {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 6px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-nav a,
+.footer-contact a {
+  text-decoration: none;
+}
+
+.footer-nav a:hover,
+.footer-contact a:hover {
+  color: var(--sun-light);
+}
+
+.footer-contact address {
+  font-style: normal;
+  line-height: 1.9;
+}
+
+.footer-contact dl {
+  margin: 0;
+}
+
+.footer-contact dt {
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  color: rgba(238, 231, 218, 0.5);
+}
+
+.footer-contact dd {
+  margin: 0 0 0.6rem;
+}
+
+.footer-base {
+  padding-bottom: 1.6rem;
+  font-size: 0.82rem;
+  color: rgba(238, 231, 218, 0.5);
+}
+
+.footer-base p {
+  margin: 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(238, 231, 218, 0.1);
+}
+
+/* ==========================================================
+   內頁
+   ========================================================== */
+
+.page-head {
+  position: relative;
+  color: var(--linen);
+  background: linear-gradient(180deg, #0d1229 0%, #131a36 55%, #3a2746 85%, #7a3a2a 100%);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.page-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 55% 60% at 85% 100%, rgba(233, 160, 74, 0.55), transparent 70%);
+}
+
+.page-head .wrap {
+  padding-top: clamp(3rem, 2rem + 4vw, 5.5rem);
+  padding-bottom: clamp(3rem, 2rem + 4vw, 5rem);
+}
+
+.page-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.1rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  color: var(--sun-light);
+}
+
+.page-kicker .diamond {
+  color: var(--sun);
+}
+
+.page-head h1 {
+  max-width: 18em;
+  font-size: clamp(2rem, 1.2rem + 2.8vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+}
+
+.page-head .head-mark {
+  position: absolute;
+  right: max(var(--gutter), calc((100% - var(--wrap)) / 2));
+  bottom: calc(var(--weave-h) - 4px);
+  width: clamp(110px, 16vw, 200px);
+  opacity: 0.9;
+  z-index: -1;
+}
+
+.page-body {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-top: clamp(3rem, 2rem + 3vw, 5rem);
+  padding-bottom: var(--sec-pad);
+}
+
+.page-nav ul {
+  position: sticky;
+  top: 100px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--rule);
+}
+
+.page-nav a {
+  display: block;
+  padding: 0.55rem 0 0.55rem 1.1rem;
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.page-nav a:hover {
+  color: var(--ink);
+}
+
+.page-nav a[aria-current="page"] {
+  border-left-color: var(--sun);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.article {
+  max-width: 40em;
+}
+
+.article > section + section {
+  margin-top: 3.5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.article h2 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 1.4rem;
+  font-size: clamp(1.45rem, 1.1rem + 1vw, 1.9rem);
+  line-height: 1.5;
+}
+
+.article h2 .diamond {
+  color: var(--sun);
+}
+
+.article p {
+  font-size: 1.08rem;
+  line-height: 2.05;
+}
+
+.article .lede {
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+  color: var(--island);
+}
+
+.pull {
+  margin: 0 0 2.6rem;
+  padding: 0 0 2.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pull blockquote {
+  position: relative;
+  margin: 0;
+  padding-left: 1.6rem;
+  border-left: 3px solid var(--sun);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+}
+
+.pull figcaption {
+  margin-top: 1rem;
+  padding-left: 1.9rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+
+.signoff {
+  margin-top: 2rem;
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--sun-text);
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0 1.2rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.steps li:first-child {
+  padding-top: 0.4rem;
+}
+
+.steps .n {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--linen);
+  background: var(--red);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.steps h3 {
+  font-size: 1.35rem;
+  letter-spacing: 0.15em;
+  margin: 0.3rem 0 0.5rem;
+}
+
+.steps h3 small {
+  margin-left: 0.6em;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--sun-text);
+}
+
+.steps p {
+  margin: 0;
+}
+
+.steps ul {
+  margin: 0.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps ul li {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 0.2rem 0;
+  border: 0;
+}
+
+.steps ul strong {
+  white-space: nowrap;
+}
+
+.steps ul .diamond {
+  width: 8px;
+  height: 8px;
+  color: var(--sun);
+}
+
+.loop-note {
+  margin-top: 2rem;
+  padding: 1.6rem 1.8rem;
+  background: var(--red);
+  color: var(--linen);
+}
+
+.loop-note p {
+  margin: 0;
+}
+
+.loop-note .en {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--serif);
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.article .roster {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  margin-top: 2rem;
+}
+
+.partner-list {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partner-list li {
+  padding: 1.8rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.partner-list li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.partner-list h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 0.9rem;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+}
+
+.partner-list h3 .diamond {
+  color: var(--sun);
+}
+
+.partner-list dl {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+
+.partner-list dt {
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  color: var(--sun-text);
+  font-weight: 700;
+  padding-top: 0.1em;
+}
+
+.partner-list dd {
+  margin: 0;
+}
+
+.page-cta {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.page-cta p {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* ==========================================================
+   響應式
+   ========================================================== */
+
+@media (max-width: 1080px) {
+  .site-nav {
+    gap: 14px;
+  }
+
+  .site-nav a {
+    font-size: 0.88rem;
+    letter-spacing: 0.02em;
+  }
+
+  .brand-name .en {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px var(--gutter) 20px;
+    background: var(--night);
+    border-bottom: 1px solid rgba(238, 231, 218, 0.1);
+  }
+
+  .site-nav.open {
+    display: flex;
+  }
+
+  .site-nav a {
+    padding: 14px 0;
+    font-size: 1.02rem;
+    letter-spacing: 0.1em;
+    border-bottom: 1px solid rgba(238, 231, 218, 0.08);
+  }
+
+  .site-nav a[aria-current="page"]::after {
+    left: auto;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+
+  .brand-name .en {
+    display: block;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .hero-copy {
+    padding-bottom: 0;
+  }
+
+  .hero-mark {
+    width: min(78%, 420px);
+  }
+
+  .hero-glow {
+    background: radial-gradient(ellipse 90% 30% at 50% 100%, rgba(242, 178, 92, 0.75), rgba(217, 120, 15, 0.25) 45%, transparent 75%);
+  }
+
+  .split,
+  .voices {
+    grid-template-columns: 1fr;
+  }
+
+  .cycle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.5rem;
+  }
+
+  .cycle::before {
+    display: none;
+  }
+
+  .cycle-return {
+    display: none;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .page-body {
+    grid-template-columns: 1fr;
+  }
+
+  .page-nav {
+    order: 2;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .page-nav ul {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 1rem;
+  }
+
+  .brand img {
+    width: 46px;
+  }
+
+  .brand-name .zh {
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-name .en {
+    font-size: 0.64rem;
+  }
+
+  .creed-list {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  .creed-item,
+  .creed-item:first-child {
+    padding: 1.4rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .creed-item:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .sec-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .sec-label {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.25em;
+  }
+
+  .sec-label::after {
+    width: auto;
+    height: 1px;
+    min-height: 0;
+  }
+
+  .dawn-band {
+    min-height: 0;
+    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background-image: none;
+  }
+
+  .dawn-band::before {
+    display: none;
+  }
+
+  .dawn-band .photo {
+    display: block;
+    height: 260px;
+    background: url("assets/img/dawn-run.jpg") 22% 35% / cover no-repeat;
+  }
+
+  .dawn-band figcaption {
+    padding: 2rem var(--gutter) 2.4rem;
+    background: var(--night);
+  }
+
+  .vow {
+    writing-mode: horizontal-tb;
+    max-height: none;
+    font-size: 1.25rem;
+  }
+
+  .vow blockquote p {
+    line-height: 1.9;
+    letter-spacing: 0.08em;
+  }
+
+  .vow-by {
+    margin: 1rem 0 0;
+    font-size: 0.8rem;
+  }
+
+  .bridge {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-top: 0;
+    text-align: left;
+    border-left: 1px solid var(--sun);
+    margin-left: 6px;
+  }
+
+  .bridge-arc {
+    display: none;
+  }
+
+  .bridge > div {
+    position: relative;
+    padding: 0 0 2rem 1.6rem;
+  }
+
+  .bridge > div:last-child {
+    padding-bottom: 0;
+  }
+
+  .bridge > div::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 0.55rem;
+    width: 11px;
+    height: 11px;
+    background: var(--sun);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .bridge-mid {
+    top: 0;
+  }
+
+  .bridge-end::before {
+    content: "";
+    display: block;
+    position: absolute;
+    margin: 0;
+  }
+
+  .bridge p {
+    margin: 0;
+    max-width: none;
+  }
+
+  .cycle {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+
+  .network {
+    grid-template-columns: 1fr;
+  }
+
+  .voice .more {
+    margin-left: 0;
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .page-head .head-mark {
+    width: 96px;
+    opacity: 0.5;
+  }
+
+  .partner-list dl {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .partner-list dd + dt {
+    margin-top: 0.6rem;
+  }
+}
+
+@media (min-width: 721px) {
+  .dawn-band .photo {
+    display: none;
+  }
+
+  .dawn-band figcaption {
+    padding: 3rem max(var(--gutter), calc((100% - var(--wrap)) / 2));
+  }
+}
