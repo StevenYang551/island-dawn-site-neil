@@ -1,24 +1,24 @@
 /* ==========================================================
    島嶼曙光文教基金會 — 視覺系統
-   概念：曙光 × 織紋。夜靛的天色、logo 的曙橙與島藍，
-   加上苧麻布底色與薯榔紅，取自台灣原住民織布的天然染色。
+   概念：曙光 × 織紋。深海藍的天色、logo 的天藍與翠綠，
+   加上珊瑚紅、粉紅的晨光，與淺色布底。
    ========================================================== */
 
 :root {
   /* 色彩 */
-  --night: #131a36;        /* 曙前夜靛 */
-  --night-2: #1d2549;
-  --island: #103384;       /* 島藍（logo） */
-  --sun: #d9780f;          /* 曙橙（logo） */
-  --sun-light: #e9a04a;
-  --sun-text: #9a5108;     /* 曙橙用於淺底文字 */
-  --linen: #eee7da;        /* 苧麻 */
-  --linen-2: #e3d9c8;
-  --red: #7a2a1e;          /* 薯榔紅 */
-  --gold: #e9b66e;
-  --ink: #26201b;
-  --muted: #5e544a;
-  --rule: rgba(38, 32, 27, 0.16);
+  --night: #0f2c4c;        /* 深海藍（取自 logo 藍加深） */
+  --night-2: #17395f;
+  --island: #376ea7;       /* 島藍（logo） */
+  --sun: #f25b55;          /* 曙紅（logo 珊瑚紅） */
+  --sun-light: #ff8f8a;
+  --sun-text: #c23a35;     /* 曙紅用於淺底文字 */
+  --linen: #f2f7f8;        /* 淺底 */
+  --linen-2: #e1ecef;
+  --red: #a82a2e;          /* 深曙紅 */
+  --gold: #ffd1d8;         /* 淺粉（logo 粉紅提亮） */
+  --ink: #1b2a33;
+  --muted: #4f5f69;
+  --rule: rgba(27, 42, 51, 0.16);
 
   /* 字體 */
   --serif: "Noto Serif TC", "Noto Serif CJK TC", "Source Han Serif TC", "Songti TC", "PMingLiU", serif;
@@ -167,8 +167,8 @@ h3 {
 }
 
 .brand img {
-  width: 58px;
-  height: auto;
+  width: auto;
+  height: 56px;
 }
 
 .brand-name {
@@ -360,12 +360,12 @@ h3 {
 }
 
 .hero-sky {
-  background: linear-gradient(180deg, #0d1229 0%, #131a36 38%, #2a2446 64%, #5a2f3a 80%, #9a4a22 91%, #c86a1c 100%);
+  background: linear-gradient(180deg, #08203a 0%, #0f2c4c 38%, #1d4f7a 64%, #2f7f9c 80%, #c4667a 91%, #f2776f 100%);
 }
 
 /* 地平線的光暈 */
 .hero-glow {
-  background: radial-gradient(ellipse 70% 42% at 72% 100%, rgba(242, 178, 92, 0.75), rgba(217, 120, 15, 0.25) 45%, transparent 75%);
+  background: radial-gradient(ellipse 70% 42% at 72% 100%, rgba(248, 164, 179, 0.75), rgba(242, 91, 85, 0.25) 45%, transparent 75%);
 }
 
 .hero-inner {
@@ -420,7 +420,7 @@ h3 {
 
 .hero-mark {
   justify-self: center;
-  width: min(100%, 520px);
+  width: min(100%, 320px);
   margin-bottom: -2px;
 }
 
@@ -608,7 +608,7 @@ h3,
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent 30%, rgba(19, 26, 54, 0.55) 62%, rgba(19, 26, 54, 0.78));
+  background: linear-gradient(90deg, transparent 30%, rgba(15, 44, 76, 0.55) 62%, rgba(15, 44, 76, 0.78));
 }
 
 .dawn-band figcaption {
@@ -745,7 +745,7 @@ h3,
   left: 1.6rem;
   right: 0;
   height: 1px;
-  background: rgba(233, 182, 110, 0.5);
+  background: rgba(255, 209, 216, 0.5);
 }
 
 .cycle li {
@@ -791,7 +791,7 @@ h3,
   width: calc(75% + 0.75 * var(--cg));
   height: 30px;
   margin: 2.6rem 0 0 1.6rem;
-  border: 1px solid rgba(233, 182, 110, 0.6);
+  border: 1px solid rgba(255, 209, 216, 0.6);
   border-top: 0;
   border-radius: 0 0 16px 16px;
 }
@@ -1039,7 +1039,7 @@ h3,
 .page-head {
   position: relative;
   color: var(--linen);
-  background: linear-gradient(180deg, #0d1229 0%, #131a36 55%, #3a2746 85%, #7a3a2a 100%);
+  background: linear-gradient(180deg, #08203a 0%, #0f2c4c 55%, #1f5a86 85%, #c9667a 100%);
   overflow: hidden;
   isolation: isolate;
 }
@@ -1049,7 +1049,7 @@ h3,
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse 55% 60% at 85% 100%, rgba(233, 160, 74, 0.55), transparent 70%);
+  background: radial-gradient(ellipse 55% 60% at 85% 100%, rgba(255, 143, 138, 0.55), transparent 70%);
 }
 
 .page-head .wrap {
@@ -1425,11 +1425,11 @@ h3,
   }
 
   .hero-mark {
-    width: min(78%, 420px);
+    width: min(60%, 260px);
   }
 
   .hero-glow {
-    background: radial-gradient(ellipse 90% 30% at 50% 100%, rgba(242, 178, 92, 0.75), rgba(217, 120, 15, 0.25) 45%, transparent 75%);
+    background: radial-gradient(ellipse 90% 30% at 50% 100%, rgba(248, 164, 179, 0.75), rgba(242, 91, 85, 0.25) 45%, transparent 75%);
   }
 
   .split,
@@ -1479,7 +1479,8 @@ h3,
   }
 
   .brand img {
-    width: 46px;
+    width: auto;
+    height: 46px;
   }
 
   .brand-name .zh {
